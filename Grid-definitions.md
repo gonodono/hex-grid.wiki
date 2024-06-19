@@ -43,7 +43,7 @@ and debugging, so it's trivial to get everything in the right spot when using it
 as a layout:
 
 <p align="center">
-<img src="https://github.com/gonodono/hex-grid/blob/main/images/editor_previews.png"
+<img src="https://github.com/gonodono/hex-grid/blob/149d08ff06869f80168631112e7ac91d565407e0/images/editor_previews.png"
 alt="Two Android Studio screenshots: one in the View layout editor, the second in a Composable Preview screen."
 width="60%" />
 </p>
