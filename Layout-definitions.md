@@ -44,7 +44,7 @@ is aligned.
 <p align="center">
 <img src="https://github.com/gonodono/hex-grid/blob/main/images/hex_orientation.png"
 alt="Two single hexagons, one with its major axis horizontal, and the other with it vertical."
-width="40%" />
+width="30%" />
 </p>
 
 
@@ -58,7 +58,7 @@ first image here:
 <p align="center">
 <img src="https://github.com/gonodono/hex-grid/blob/main/images/stroke_width.png"
 alt="One image showing a hairline outline within a thick stroke width, and two more showing scaling defects."
-width="50%" />
+width="60%" />
 </p>
 
 As you can see in the second and third images, large-ish stroke width and scale
@@ -72,46 +72,3 @@ rework the core method used to draw the individual hexagons.
 It is important to note that, no matter the stroke width, the current
 implementation resolves cell hits with respect to an infinitesimal outline. That
 is, the stroke width doesn't shrink a cell's hit area at all.
-
-
-## That last Grid definition: Edge lines
-
-In all of the example images so far, the grids have fit completely inside the
-containing component's bounds, which causes partial "holes" on the sides where
-the grid touches the component's edge. For those setups that need those holes
-filled, the `enableEdgeLines` option is available to add another line of cells
-on each edge.
-
-The example below is one of the simple setups shown under **Grid definitions**
-with edge lines enabled. The left image shows how it would look in normal use,
-with the extra edge cells highlighted here for illustration. The right image
-shows the unclipped draw with indices enabled, so you can see what's actually
-happening.
-
-<p align="center">
-<img src="https://github.com/gonodono/hex-grid/blob/main/images/edge_lines.png"
-alt="The two edge line setups, as described."
-width="50%" />
-</p>
-
-This feature is meant to be used only with grids that fully fill the containing
-component, since grids that don't fill can always have more lines added in the
-regular fashion. However, nothing prohibits or prevents this option from being
-employed in any other setup.
-
-Unfortunately, relatively thick stroke widths can cause a visual problem with
-edge lines, too, due to the library calculating the grid's layout so that the
-main rows and columns fit exactly to bounds, even accounting for the different
-line thickness at the two main axis vertices – the pointy ends – compared to the
-others.
-
-<p align="center">
-<img src="https://github.com/gonodono/hex-grid/blob/main/images/edge_and_stroke.png"
-alt="Two grids with a very thick stroke width."
-width="50%" />
-</p>
-
-Those are the same grid, but the one on the right has edge lines enabled, and
-you can see how the out-of-bounds cells are inset by a noticeable measure. This
-could be remedied by adding an option to halve the stroke width consideration
-when edge lines are enabled.

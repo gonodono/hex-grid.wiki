@@ -2,9 +2,7 @@
 
 The library's `Composable` version is named `HexGrid`, and it has all of the
 same features and functionalities as the `View` version, except that its `Grid`
-is cannot be modified through child layout declarations, since that would
-violate unidirectional data flow, and since you should always have direct access
-to the `Grid` anyway.
+is cannot be modified through child layout declarations.
 
 The following example shows all of `HexGrid`s custom parameters, most with their
 default values, and `onGridTap` assigned a simple function to demonstrate
