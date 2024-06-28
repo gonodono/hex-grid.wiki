@@ -43,7 +43,7 @@ and debugging, so it's trivial to get everything in the right spot when using it
 as a layout:
 
 <p align="center">
-<img src="https://github.com/gonodono/hex-grid/blob/149d08ff06869f80168631112e7ac91d565407e0/images/editor_previews.png"
+<img src="https://github.com/gonodono/hex-grid/blob/main/images/editor_indices.png"
 alt="Android Studio's layout editor and Compose preview showing grids with indices."
 width="70%" />
 </p>

@@ -1,4 +1,4 @@
-All of the examples use the pertinent framework's `ConstraintLayout`
+All of the Examples use the pertinent framework's `ConstraintLayout`
 component, and its [circular positioning functionality][circular].
 
 <p align="center">
