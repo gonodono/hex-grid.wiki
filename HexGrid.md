@@ -61,3 +61,7 @@ in `HexGridItemScope`, the block where the (optional) cell items are created.
 This provides similar functionality to `HexGridView`'s `HexDrawable` background
 for its child items, though it's up to the user here to apply the `Shape`
 wherever is appropriate.
+
+---
+
+[Next: **Notes** →](Notes)

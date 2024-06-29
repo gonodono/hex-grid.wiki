@@ -22,6 +22,10 @@ the Drawable does at the moment.
 The complete code is contained within [the demo's `examples` subpackage][examples],
 grouped by two different formats: Shield and Grid.
 
+---
+
+[Next: **Shield** →](Shield)
+
 
   [circular]: https://developer.android.com/reference/androidx/constraintlayout/widget/ConstraintLayout#circular-positioning-added-in-1.1
 

@@ -129,3 +129,7 @@ differences:
 
 NB: Don't confuse `HexGridDrawable` with `HexDrawable`. The latter is for use
 only with `HexGridView`, to provide shaped backgrounds for its child items.
+
+---
+
+[Next: **HexGrid (Compose)** →](HexGrid)

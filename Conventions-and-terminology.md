@@ -15,3 +15,7 @@
 
 + "Stroke" is used for the hexagon outline; i.e., those lines drawn
   by `Canvas#drawLine()`.
+
+---
+
+[Next: **Grid definitions** →](Grid-definitions)

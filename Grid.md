@@ -141,6 +141,10 @@ ConstraintLayout {
 }
 ```
 
+---
+
+[Next: **Library** →](Conventions-and-terminology)
+
 
   [calculator]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/HexGridCalculator.kt
 

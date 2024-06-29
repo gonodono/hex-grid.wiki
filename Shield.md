@@ -117,6 +117,10 @@ The `hexSizeForLineCount()` is used also here to figure out the correct cell
 size for the space and specs, but we have to convert most everything to `Dp`s in
 order to be able to pass it to Composables and Modifiers.
 
+---
+
+[Next: **Grid** →](Grid)
+
 
   [calculator]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/HexGridCalculator.kt
 

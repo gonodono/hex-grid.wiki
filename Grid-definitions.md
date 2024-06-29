@@ -139,3 +139,7 @@ grid.forEach { address, state ->
 …
 val currentState = grid[firstSelected!!]
 ```
+
+---
+
+[Next: **Layout definitions** →](Layout-definitions)

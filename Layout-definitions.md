@@ -72,3 +72,7 @@ rework the core method used to draw the individual hexagons.
 It is important to note that, no matter the stroke width, the current
 implementation resolves cell hits with respect to an infinitesimal outline. That
 is, the stroke width doesn't shrink a cell's hit area at all.
+
+---
+
+[Next: **HexGridView** →](HexGridView)

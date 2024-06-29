@@ -24,9 +24,9 @@ The code docs are available separately [through github.io][Documentation].
 
 > [!IMPORTANT]
 > The library information presented here, in the README, and in the
-  documentation is accurate for [Release 0.1.3][current-release] only. The
-  library is in the middle of a minor overhaul without any deprecation stage, so
-  some things are incompatible between that release and the current code.
+> documentation is accurate for [Release 0.1.3][current-release] only. The
+> library is in the middle of a minor overhaul without any deprecation stage,
+> so some things are incompatible between that release and the current code.
 
 
   [readme]: https://github.com/gonodono/hex-grid/blob/main/README.md
