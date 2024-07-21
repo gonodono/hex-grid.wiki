@@ -26,7 +26,7 @@ let us see an accurate preview.
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
-        android:id="@+id/hex_0"
+        android:id="@+id/outer_red"
         android:layout_width="58dp"
         android:layout_height="50dp"
         android:background="@drawable/hexagon"
@@ -50,7 +50,7 @@ the parent's. The calculations for this are in a helper function,
 `hexSizeForLineCount()`, which determines the specific cell size for a grid of
 regular hexagons given the constraining dimension's length, the grid's relevant
 line count, and the hexagons' orientation. This function and other tedious maths
-are grouped together in [the `HexGridCalculator` object][calculator].
+are grouped together in [the `Calculations` file][calculations].
 
 This function defines lines as collinear cells, not necessarily contiguous
 ones. In this diagram from [the Grid definitions section][definitions], you can
@@ -68,7 +68,7 @@ they build the grids by linking neighbor cells in each row start to end, top to
 bottom.
 
 The one user option in the app for the Shields is a switch that flips the
-hexagons' orientation; i.e., whether a major axis is aligned horizontally or
+hexagon's orientation; i.e., whether a major axis is aligned horizontally or
 vertically.
 
 <p align="center">
@@ -77,35 +77,38 @@ alt="Two single hexagons, one with a major axis horizontal, and the other with i
 width="30%" />
 </p>
 
-The only difference this makes to the layout is that the angles are all shifted
-by 30°.
+Changing the orientation simply swaps the children's dimensions, and shifts all
+the angles by 30°.
 
 
 ## Compose
 
 <sup>[<code>ComposeShield.kt</code>][compose-shield]</sup>
 
-The Compose version has the same setup, but obviously everything is done in code.
+The Compose version has the same setup, but obviously everything is done in
+code. The `Hexagon` Composable works inside `ConstraintLayout`s to provide the
+shaped backgrounds, and to get everything linked together.
 
 ```kotlin
 val center = createRef()
 Hexagon(
     ref = center,
     size = dpSize,
-    modifier = { shape -> background(Color.LightGray, shape) },
-    isHorizontal = isHorizontal
+    shape = shape,
+    backgroundColor = Color.LightGray
 ) {
     start.linkTo(parent.start)
     top.linkTo(parent.top)
     end.linkTo(parent.end)
     bottom.linkTo(parent.bottom)
 }
+…
 repeat(6) { index ->
     Hexagon(
         ref = createRef(),
         size = dpSize,
-        modifier = { shape -> background(Colors[index], shape) },
-        isHorizontal = isHorizontal
+        shape = shape,
+        backgroundColor = outerColors[index]
     ) {
         val angle = (60F * index) + if (isHorizontal) 0F else 30F
         circular(other = center, angle = angle, distance = radius)
@@ -115,14 +118,15 @@ repeat(6) { index ->
 
 The `hexSizeForLineCount()` is used also here to figure out the correct cell
 size for the space and specs, but we have to convert most everything to `Dp`s in
-order to be able to pass it to Composables and Modifiers.
+order to be able to pass it to Composables and Modifiers. Consult the code
+linked above for details.
 
 ---
 
 [Next: **Grid** →](Grid)
 
 
-  [calculator]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/HexGridCalculator.kt
+  [calculations]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/Calculations.kt
 
   [definitions]: https://github.com/gonodono/hex-grid/wiki/Grid-definitions
 

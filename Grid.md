@@ -2,8 +2,8 @@ The Grid examples assemble their setups with a very simple method: constrain the
 first hexagon to the top-start corner of the parent, then form a row by linking
 another hexagon to the first, then another to that second one, and so on until
 the end. A new row is started by linking to the first hexagon in the previous
-row, thus making it just like reading for the given layout direction: row by
-row, start to end, top to bottom.
+row, thus making it just like reading (in most languages) for the given layout
+direction: row by row, start to end, top to bottom.
 
 Both versions also have the `ConstraintLayout` wrap its contents, and then
 center it inside a plain container, like `FrameLayout` and `Box`, 'cause I don't
@@ -28,9 +28,9 @@ container, in addition to the columns-to-width fit that the Shields do.
 + Or, fitting the maximum number of rows and columns in the available space for
   a given hexagon size.
 
-Again, these fittings are accomplished with helper functions from
-[`HexGridCalculator`][calculator], with the example grid values being handled
-and applied in [`GridData.kt`][grid-data].
+Again, these fittings are accomplished with helper functions located in
+[`Calculations`][calculations], with the example grid values being handled
+and applied in [`ExampleData.kt`][example-data].
 
 In building the grid, the children's View IDs are calculated from their grid
 positions, giving us an easy way to figure out which one links to which.
@@ -73,9 +73,10 @@ for (row in 0..<rowCount) {
 ```
 
 Apart from which neighbor to link to, each hexagon also needs to know its
-relative angle, and that comes from two more `HexGridCalculator` functions:
-`naturalRowStartAngle` and `naturalRowTailAngle()`, which are really just tiny
-lookup tables in the form of nested `when`s.
+relative angle, and that is determined by two more functions from
+[`Calculations`][calculations]: `naturalRowStartAngle` and
+`naturalRowTailAngle()`, which are really just tiny lookup tables in the form of
+nested `when`s.
 
 
 ## Compose
@@ -99,9 +100,9 @@ ConstraintLayout {
             Hexagon(
                 ref = ref,
                 size = dpSize,
-                modifier = { shape -> border(2.dp, color, shape) },
-                isHorizontal = isHorizontal,
-                text = (index + 1).toString()
+                shape = shape,
+                borderStroke = BorderStroke(2.dp, color),
+                content = { Text(text = (index + 1).toString()) }
             ) {
                 when {
                     row == 0 && column == 0 -> {
@@ -146,10 +147,10 @@ ConstraintLayout {
 [Next: **Library** →](Conventions-and-terminology)
 
 
-  [calculator]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/HexGridCalculator.kt
+  [calculations]: https://github.com/gonodono/hex-grid/tree/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/internal/Calculations.kt
 
   [view-grid]: https://github.com/gonodono/hex-grid/blob/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/grid/ViewGrid.kt
 
   [compose-grid]: https://github.com/gonodono/hex-grid/blob/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/grid/ComposeGrid.kt
 
-  [grid-data]: https://github.com/gonodono/hex-grid/blob/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/grid/GridData.kt
+  [example-data]: https://github.com/gonodono/hex-grid/blob/main/demo/src/main/kotlin/com/gonodono/hexgrid/demo/examples/grid/ExampleData.kt

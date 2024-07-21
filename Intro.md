@@ -8,16 +8,19 @@ width="70%" />
 </p>
 
 The View versions use [the `HexagonDrawable` class][drawable] as the children's
-backgrounds to actually draw the shape. A `<drawable>` is created in resources
-so we can use it with the `android:background` attribute. It's been designed to
+backgrounds to draw the actual shape. A `<drawable>` is created in resources so
+we can use it with the `android:background` attribute. It's been designed to
 take a simple tint using `android:backgroundTint` so we can set different colors
-in the layout, as well.
+in the layout, as well. It's also been set up to recognize and process a custom
+attribute that allows specifying the hexagon's orientation in the resource XML.
 
 The Compose version's analog to the Drawable is
 [the `Hexagon` Composable][composable]. It uses the same proportional spacing
 for vertex calculations as `HexagonDrawable`, and integrates with Compose's
 `Shape` mechanism, so it actually has several more visual options available than
-the Drawable does at the moment.
+the Drawable does at the moment. It has a `@Composable content` parameter as
+well, so it actually substitutes for both the child View and its Drawable in the
+other version.
 
 The complete code is contained within [the demo's `examples` subpackage][examples],
 grouped by two different formats: Shield and Grid.
